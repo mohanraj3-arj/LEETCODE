@@ -28,11 +28,11 @@ class Solution {
 
         int valid = 0;
 
-        for(int i = 0; i < s.length(); i++){
+        for(char ch : s.toCharArray()){
 
-            if(s.charAt(i) == '('){
+            if(ch == '('){
                 if(valid > 0){
-                    st.append(s.charAt(i));
+                    st.append(ch);
 
                 }
                 valid++;
@@ -40,7 +40,7 @@ class Solution {
             else{
                 valid--;
                 if(valid > 0){
-                    st.append(s.charAt(i));
+                    st.append(ch);
                 }
             }
         }
