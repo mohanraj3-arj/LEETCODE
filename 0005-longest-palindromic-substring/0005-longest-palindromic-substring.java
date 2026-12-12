@@ -1,47 +1,36 @@
 class Solution {
     public String longestPalindrome(String s) {
+        String result = "";
+      
         if(s.length() <= 1){
             return s;
         }
-        String res = "";
-        for(int i = 1; i < s.length(); i++){
-            int low = i;
-            int high = i;
 
-            while(s.charAt(low) == s.charAt(high)){
+        for(int i = 0; i < s.length(); i++){
+           
+             String even = pali(s, i, i);
+             if(even.length() > result.length()){
+                result = even;
+             }
 
-                low--;
-                high++;
-
-                if(low == -1 || high == s.length()){
-                    break;
-                }
+              String odd = pali(s, i, i+1);
+           
+            if(odd.length() > result.length()){
+                result = odd;
             }
-                String palindrome = s.substring(low+1, high);
-                if(palindrome.length() > res.length()){
-                    res = palindrome;
-                }
-                
-
-            
-            low = i-1;
-                high = i;
-
-                while(s.charAt(low) == s.charAt(high)){
-                    low--;
-                    high++;
-
-                    if(low == -1 || high == s.length()){
-                        break;
-                    }
-                }
-                     palindrome = s.substring(low+1, high);
-                    if(palindrome.length() > res.length()){
-                        res = palindrome;
-                    }
-                
-               
         }
-         return res;
+        return result;
+    }
+    public String pali(String s, int i, int j){
+        while(i >= 0 && j < s.length()){
+            if(s.charAt(i) == s.charAt(j)){
+                i--;
+                j++;
+            }
+            else{
+                break;
+            }
+        }
+        return s.substring(i+1, j);
     }
 }
