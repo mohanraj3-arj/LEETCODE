@@ -1,50 +1,20 @@
 class Solution {
     public int romanToInt(String s) {
-        // int total = 0;
-
-        // HashMap<Character, Integer> map = new HashMap<>();
-        // map.put('I', 1);
-        // map.put('V', 5);
-        // map.put('X', 10);
-        // map.put('L', 50);
-        // map.put('C', 100);
-        // map.put('D', 500);
-        // map.put('M', 1000);
-
-        // for(int i = 0; i < s.length()-1; i++){
-
-        //     int currentNum = map.get(s.charAt(i));
-        //     int nextNum = map.get(s.charAt(i+1));
-
-        //     if(currentNum < nextNum){
-        //         total -= currentNum;
-        //     }
-        //     else{
-        //         total += currentNum;
-        //     }
-
-        // }
-        // total += map.get(s.charAt(s.length()-1));
-        // return total;
-
-        //************** Optimal Approach ****************** */
-
-        int total = 0;
+        int result = 0;
 
         for(int i = 0; i < s.length(); i++){
-            int currentVal = valueget(s.charAt(i));
 
-            if(i+1 < s.length() && currentVal < valueget(s.charAt(i+1))){
-                total -= currentVal;
+            if(i + 1  < s.length() && SymbolToInt(s.charAt(i)) < SymbolToInt(s.charAt(i+1))){
+                result -= SymbolToInt(s.charAt(i));
             }
             else{
-                total += currentVal;
+                result += SymbolToInt(s.charAt(i));
             }
         }
-        return total;
+        return result;
     }
-    public int valueget(char che){
-        switch(che){
+    public int SymbolToInt(char character){
+        switch(character){
             case 'I' : return 1;
             case 'V' : return 5;
             case 'X' : return 10;
