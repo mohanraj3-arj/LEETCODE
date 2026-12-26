@@ -1,28 +1,30 @@
 class Solution {
     public int beautySum(String s) {
+       
         int result = 0;
-        for(int i = 0; i < s.length(); i++){
-             int[] freq = new int[26];
-            for(int j = i; j < s.length(); j++){
-               
-                freq[s.charAt(j) - 'a']++;
+        for(int j = 0; j < s.length(); j++){
+         int[] freq = new int[26];
+        for(int i = j; i < s.length(); i++){
+            char current = s.charAt(i);
 
-                result += findbeauty(freq);
-            }
+            freq[current - 'a']++;
+            result += findBeauty(freq);
+
         }
+        }
+       
         return result;
     }
-    public int findbeauty(int[] freq){
-        
-        int min = Integer.MAX_VALUE;
-        int max = Integer.MIN_VALUE;
+    public int findBeauty(int[] freq){
+        int Min = Integer.MAX_VALUE;
+        int Max = Integer.MIN_VALUE;
 
         for(int i = 0; i < 26; i++){
             if(freq[i] > 0){
-            min = Math.min(min, freq[i]);
-            max = Math.max(max, freq[i]);
+            Min = Math.min(Min, freq[i]);
+            Max = Math.max(Max, freq[i]);
             }
         }
-        return max - min;
+        return Max - Min;
     }
 }
